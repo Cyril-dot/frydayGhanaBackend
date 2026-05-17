@@ -33,7 +33,7 @@ public class User {
     @Column(length = 50)
     private String region;
 
-    @Column(name = "password_hash", nullable = false)
+    @Column(name = "password", nullable = false)  // ← change "password_hash" to "password"
     private String passwordHash;
 
     @Column(name = "referral_code", nullable = false, unique = true, length = 12)
