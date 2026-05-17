@@ -18,22 +18,22 @@ public class User {
     @Id
     @GeneratedValue
     @UuidGenerator
-    @Column(updatable = false, nullable = false)
+    @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
 
     @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
 
-    @Column(nullable = false, unique = true, length = 150)
+    @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
 
-    @Column(length = 20)
+    @Column(name = "phone", length = 20)
     private String phone;
 
-    @Column(length = 50)
+    @Column(name = "region", length = 50)
     private String region;
 
-    @Column(name = "password", nullable = false)  // ← change "password_hash" to "password"
+    @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
     @Column(name = "referral_code", nullable = false, unique = true, length = 12)
@@ -42,20 +42,20 @@ public class User {
     @Column(name = "referred_by")
     private UUID referredBy;
 
-    @Column(name = "wallet_balance", nullable = false, precision = 12, scale = 2, columnDefinition = "NUMERIC(12,2) DEFAULT 0.00")
+    @Column(name = "wallet_balance", precision = 12, scale = 2)
     private BigDecimal walletBalance;
 
-    @Column(name = "affiliate_balance", nullable = false, precision = 12, scale = 2, columnDefinition = "NUMERIC(12,2) DEFAULT 0.00")
+    @Column(name = "affiliate_balance", precision = 12, scale = 2)
     private BigDecimal affiliateBalance;
 
-    @Column(name = "qualifying_referrals", nullable = false, columnDefinition = "INTEGER DEFAULT 0")
+    @Column(name = "qualifying_referrals")
     private Integer qualifyingReferrals;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "VARCHAR(10) DEFAULT 'USER'")
+    @Column(name = "role", nullable = false)
     private Role role;
 
-    @Column(name = "is_active", nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
+    @Column(name = "is_active")
     private Boolean isActive;
 
     @Column(name = "created_at", updatable = false)
