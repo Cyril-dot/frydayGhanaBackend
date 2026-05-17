@@ -10,7 +10,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "users")
-@Getter @Setter @NoArgsConstructor @Builder
+@Getter
+@Setter
+@NoArgsConstructor
 public class User {
 
     @Id
@@ -41,31 +43,46 @@ public class User {
     private UUID referredBy;
 
     @Column(name = "wallet_balance", nullable = false, precision = 12, scale = 2, columnDefinition = "NUMERIC(12,2) DEFAULT 0.00")
-    @Builder.Default
-    private BigDecimal walletBalance = BigDecimal.ZERO;
+    private BigDecimal walletBalance;
 
     @Column(name = "affiliate_balance", nullable = false, precision = 12, scale = 2, columnDefinition = "NUMERIC(12,2) DEFAULT 0.00")
-    @Builder.Default
-    private BigDecimal affiliateBalance = BigDecimal.ZERO;
+    private BigDecimal affiliateBalance;
 
     @Column(name = "qualifying_referrals", nullable = false, columnDefinition = "INTEGER DEFAULT 0")
-    @Builder.Default
-    private Integer qualifyingReferrals = 0;
+    private Integer qualifyingReferrals;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "VARCHAR(10) DEFAULT 'USER'")
-    @Builder.Default
-    private Role role = Role.USER;
+    private Role role;
 
     @Column(name = "is_active", nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
-    @Builder.Default
-    private Boolean isActive = true;
+    private Boolean isActive;
 
     @Column(name = "created_at", updatable = false)
-    @Builder.Default
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime createdAt;
 
-    @AllArgsConstructor(access = AccessLevel.PACKAGE)
+    @Builder
+    public User(UUID id, String fullName, String email, String phone, String region,
+                String passwordHash, String referralCode, UUID referredBy,
+                BigDecimal walletBalance, BigDecimal affiliateBalance,
+                Integer qualifyingReferrals, Role role, Boolean isActive,
+                LocalDateTime createdAt) {
+        this.id = id;
+        this.fullName = fullName;
+        this.email = email;
+        this.phone = phone;
+        this.region = region;
+        this.passwordHash = passwordHash;
+        this.referralCode = referralCode;
+        this.referredBy = referredBy;
+        this.walletBalance = walletBalance != null ? walletBalance : BigDecimal.ZERO;
+        this.affiliateBalance = affiliateBalance != null ? affiliateBalance : BigDecimal.ZERO;
+        this.qualifyingReferrals = qualifyingReferrals != null ? qualifyingReferrals : 0;
+        this.role = role != null ? role : Role.USER;
+        this.isActive = isActive != null ? isActive : true;
+        this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
+    }
+
     public enum Role {
         USER, ADMIN
     }
