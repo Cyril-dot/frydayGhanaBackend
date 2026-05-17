@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "users")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter @Setter @NoArgsConstructor @Builder
 public class User {
 
     @Id
@@ -40,24 +40,24 @@ public class User {
     @Column(name = "referred_by")
     private UUID referredBy;
 
-    @Column(name = "affiliate_balance", precision = 12, scale = 2)
-    @Builder.Default
-    private BigDecimal affiliateBalance = BigDecimal.ZERO;
-
-    @Column(name = "qualifying_referrals")
-    @Builder.Default
-    private Integer qualifyingReferrals = 0;
-
-    @Column(name = "wallet_balance", precision = 12, scale = 2)
+    @Column(name = "wallet_balance", nullable = false, precision = 12, scale = 2, columnDefinition = "NUMERIC(12,2) DEFAULT 0.00")
     @Builder.Default
     private BigDecimal walletBalance = BigDecimal.ZERO;
 
+    @Column(name = "affiliate_balance", nullable = false, precision = 12, scale = 2, columnDefinition = "NUMERIC(12,2) DEFAULT 0.00")
+    @Builder.Default
+    private BigDecimal affiliateBalance = BigDecimal.ZERO;
+
+    @Column(name = "qualifying_referrals", nullable = false, columnDefinition = "INTEGER DEFAULT 0")
+    @Builder.Default
+    private Integer qualifyingReferrals = 0;
+
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "VARCHAR(10) DEFAULT 'USER'")
     @Builder.Default
     private Role role = Role.USER;
 
-    @Column(name = "is_active")
+    @Column(name = "is_active", nullable = false, columnDefinition = "BOOLEAN DEFAULT TRUE")
     @Builder.Default
     private Boolean isActive = true;
 
@@ -65,6 +65,7 @@ public class User {
     @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @AllArgsConstructor(access = AccessLevel.PACKAGE)
     public enum Role {
         USER, ADMIN
     }
